@@ -98,10 +98,10 @@ try:
 
     # Configure the global LiteLLM model with fallback mechanisms and strict parameters
     Settings.llm = LiteLLM(
-        model="gemini/gemini-2.5-flash",
+        model="gemini/gemini-3.5-flash",
         temperature=0.3,
         additional_kwargs={
-            "fallbacks": ["gemini/gemini-3.5-flash"],
+            "fallbacks": ["gemini/gemini-3.6-flash"],
             "drop_params": True,
             "num_retries": 2 
         }
