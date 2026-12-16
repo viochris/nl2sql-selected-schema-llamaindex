@@ -41,7 +41,7 @@ This repository uses `SQLTableRetrieverQueryEngine`. LlamaIndex also offers `NLS
 * ✍️ **Hand-written table context.** The `dresses` table has a detailed description with its allowed values, the meaning of each column, and the exact spelling of unusual column names.
 * ♻️ **Index built once.** If the ChromaDB collection already has data, the scripts load the stored index and skip embedding.
 * 💬 **Two modes.** A single-turn script, and a multi-turn script whose chat history is stored in PostgreSQL.
-* 🔁 **Model fallback.** LiteLLM calls `gemini/gemini-2.5-flash` first, retries twice, and falls back to `gemini/gemini-3.5-flash`.
+* 🔁 **Model fallback.** LiteLLM calls `gemini/gemini-3.5-flash` first, retries twice, and falls back to `gemini/gemini-3.6-flash`.
 * 🔍 **Transparent answers.** Every answer is printed together with the generated SQL and the raw rows the database returned.
 * 📊 **Token and cost tracking.** Token counts come from LlamaIndex's callback handler, and the cost is estimated per question from the LLM responses.
 * 🛰️ **Phoenix tracing.** Each script sends its traces to its own Phoenix project, so every step of a run can be inspected.
@@ -111,7 +111,7 @@ If NL-to-SQL or LlamaIndex is new to you, this table explains the terms used in 
 | :--- | :--- | :--- |
 | **Orchestration** | LlamaIndex core (`Settings`, `SQLDatabase`, `VectorStoreIndex`, `StorageContext`, `ObjectIndex`) | Global configuration, schema indexing, and retrieval |
 | **Query engines** | `SQLTableRetrieverQueryEngine`, `CondenseQuestionChatEngine` | SQL generation over retrieved schemas, and conversation handling |
-| **LLM** | LiteLLM with `gemini/gemini-2.5-flash` (fallback `gemini/gemini-3.5-flash`) | SQL writing, question rewriting, and answer synthesis |
+| **LLM** | LiteLLM with `gemini/gemini-3.5-flash` (fallback `gemini/gemini-3.6-flash`) | SQL writing, question rewriting, and answer synthesis |
 | **Text embeddings** | `GoogleGenAIEmbedding` (`models/gemini-embedding-2`) | Embeds the table schemas and the questions |
 | **Vector storage** | ChromaDB Cloud (`chromadb.CloudClient`, `ChromaVectorStore`) | Stores the table schema embeddings |
 | **Database** | PostgreSQL through SQLAlchemy | Holds the data and receives the generated SQL |
@@ -129,8 +129,8 @@ Every tunable value lives directly in the scripts. Where the two scripts differ,
 | Setting | Value | Effect |
 | :--- | :--- | :--- |
 | **Required environment variables** | Query: `GOOGLE_API_KEY`, `PHOENIX_API_KEY`, `DATABASE_URL`, `CHROMA_API_KEY`. Chat: the same four plus `ASYNCPG_DATABASE_URL` | The script stops at startup if any of them is missing |
-| **LLM** | `gemini/gemini-2.5-flash`, `temperature=0.3` | The model that writes the SQL and the answer, and its randomness |
-| **LLM reliability** | `num_retries=2`, `fallbacks=["gemini/gemini-3.5-flash"]`, `drop_params=True` | Retries a failed call twice, then switches to the fallback model |
+| **LLM** | `gemini/gemini-3.5-flash`, `temperature=0.3` | The model that writes the SQL and the answer, and its randomness |
+| **LLM reliability** | `num_retries=2`, `fallbacks=["gemini/gemini-3.6-flash"]`, `drop_params=True` | Retries a failed call twice, then switches to the fallback model |
 | **Embedding model** | `models/gemini-embedding-2`, `embed_batch_size=50` | Embeds the table schemas and each question |
 | **Chunking** | Disabled | Each table description is embedded as one piece |
 | **Retrieval depth** | `similarity_top_k=3` | Number of table schemas given to the LLM per question |
